@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>فروشگاه نمونه آبی</title>
+  <meta name="description" content="یک فروشگاه اینترنتی آزمایشی برای تمرین Google Analytics 4">
+  <!-- بعداً شناسه اندازه‌گیری GA4 را به جای G-XXXXXXXXXX قرار می‌دهیم. -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Tahoma, Arial, sans-serif; background: #f4f6fb; color: #20283a; line-height: 1.8; }
+    header { background: #142b52; color: white; padding: 22px 7%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    header strong { font-size: 23px; }
+    nav a { color: white; text-decoration: none; margin-left: 18px; }
+    .hero { padding: 58px 7%; background: linear-gradient(120deg,#dce9ff,#f7f9ff); }
+    .hero h1 { font-size: clamp(27px,4vw,42px); margin: 0 0 10px; color: #142b52; }
+    .hero p { max-width: 620px; }
+    .btn { display: inline-block; background: #2463d3; color: white; padding: 11px 22px; border-radius: 9px; text-decoration: none; border: 0; cursor: pointer; font: inherit; margin-top: 10px; }
+    main { padding: 35px 7%; }
+    h2 { color: #142b52; }
+    .products { display: grid; grid-template-columns: repeat(auto-fit,minmax(190px,1fr)); gap: 18px; }
+    .card { background: white; padding: 18px; border-radius: 14px; box-shadow: 0 5px 18px #1c31500d; }
+    .photo { height: 125px; border-radius: 10px; display: grid; place-items: center; font-size: 54px; background: #e8efff; }
+    .price { color: #2463d3; font-weight: bold; }
+    .about { margin-top: 34px; background: white; padding: 22px; border-radius: 14px; }
+    footer { background: #142b52; color: white; text-align: center; padding: 18px; margin-top: 25px; }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>فروشگاه آبی</strong>
+    <nav>
+      <a href="#products">محصولات</a>
+      <a href="#about">درباره ما</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>به فروشگاه آبی خوش آمدید</h1>
+    <p>یک فروشگاه اینترنتی نمونه برای تمرین تحلیل بازدید و رفتار کاربران با Google Analytics 4.</p>
+    <a class="btn" href="#products" onclick="trackClick('مشاهده محصولات')">مشاهده محصولات</a>
+  </section>
+
+  <main>
+    <section id="products">
+      <h2>محصولات پیشنهادی</h2>
+      <div class="products">
+        <article class="card">
+          <div class="photo">👕</div>
+          <h3>تی‌شرت روزمره</h3>
+          <p>سبک و مناسب استفاده روزانه</p>
+          <p class="price">۴۵۰٬۰۰۰ تومان</p>
+          <button class="btn" onclick="trackClick('تی‌شرت روزمره')">مشاهده محصول</button>
+        </article>
+        <article class="card">
+          <div class="photo">👟</div>
+          <h3>کفش اسپرت</h3>
+          <p>راحت برای پیاده‌روی و فعالیت روزانه</p>
+          <p class="price">۱٬۲۵۰٬۰۰۰ تومان</p>
+          <button class="btn" onclick="trackClick('کفش اسپرت')">مشاهده محصول</button>
+        </article>
+        <article class="card">
+          <div class="photo">🎒</div>
+          <h3>کوله‌پشتی</h3>
+          <p>جادار و مناسب دانشگاه</p>
+          <p class="price">۸۹۰٬۰۰۰ تومان</p>
+          <button class="btn" onclick="trackClick('کوله‌پشتی')">مشاهده محصول</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <h2>درباره فروشگاه</h2>
+      <p>فروشگاه آبی یک وب‌سایت کاملاً آزمایشی است. می‌توانی بین بخش‌ها جابه‌جا شوی و روی دکمه‌ها کلیک کنی تا برای نمایش آموزشی، تعامل با سایت را تمرین کنی.</p>
+      <button class="btn" onclick="trackClick('درباره ما')">تعامل آزمایشی</button>
+    </section>
+  </main>
+
+  <footer>فروشگاه آبی | وب‌سایت نمونه آموزشی</footer>
+
+  <script>
+    function trackClick(itemName) {
+      if (typeof gtag === 'function') {
+        gtag('event', 'sample_click', { item_name: itemName });
+      }
+      alert('کلیک آزمایشی ثبت شد. پس از اتصال و انتشار سایت، می‌توانی رویدادها را در GA4 بررسی کنی.');
+    }
+  </script>
+</body>
+</html>
